@@ -1,5 +1,9 @@
 # pencil-feedback
 
+![pencil-feedback demo](docs/demo.gif)
+
+[Watch the demo as MP4](docs/demo.mp4) (30 s)
+
 Point at any element of your website, write a comment, send it somewhere **you** own.
 
 A small pencil button sits in the corner. Press it, click (or Tab to) the thing that looks wrong, type what's wrong, send. You get the comment plus the page, the exact element and the device it was seen on — no screenshots to crop, no "which button do you mean?".
