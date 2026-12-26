@@ -1,0 +1,11 @@
+name = "pencil-feedback"
+main = "index.mjs"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_REPO = "your-org/your-repo"
+ALLOWED_ORIGINS = "https://example.com"
+GITHUB_LABELS = "feedback"
+
+# The token is a secret, never put it here:
+#   npx wrangler secret put GITHUB_TOKEN
