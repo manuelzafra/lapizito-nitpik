@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pencil-feedback demo</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1a1a1a; --card: #fff; --muted: #666; --line: #e3e3e0; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141414; --fg: #eee; --card: #1e1e1e; --muted: #aaa; --line: #333; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 96px; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    nav a { color: inherit; }
+    .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 24px 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    button.cta { border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; background: #2c4bd8; color: #fff; cursor: pointer; }
+    form.signup { display: flex; gap: 8px; flex-wrap: wrap; }
+    form.signup input { flex: 1 1 200px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+    pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Demo navigation">
+      <a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+
+    <div class="note">
+      <strong>How to try it.</strong> The widget is hidden by default.
+      <a href="?feedback=on">Turn it on (?feedback=on)</a> ·
+      <a href="?feedback=off">Turn it off (?feedback=off)</a>.
+      Then press the pencil at the bottom right, click anything on this page (or Tab to it and press Enter) and write a comment.
+      On this demo nothing leaves your browser: the payload is printed below.
+    </div>
+
+    <h1>Acme Lamps</h1>
+    <p>Pretend this is your landing page. Leave a comment on the headline, a card or the form.</p>
+
+    <section id="pricing" class="cards" aria-label="Plans">
+      <div class="card"><h2>Basic</h2><p>One lamp, warm light.</p><button class="cta" type="button">Choose Basic</button></div>
+      <div class="card"><h2>Plus</h2><p>Two lamps and a dimmer.</p><button class="cta" type="button">Choose Plus</button></div>
+      <div class="card"><h2>Studio</h2><p>Lamps for the whole studio.</p><button class="cta" type="button">Choose Studio</button></div>
+    </section>
+
+    <section id="contact">
+      <h2>Get updates</h2>
+      <form class="signup" onsubmit="event.preventDefault()">
+        <input id="email" type="email" aria-label="Email" placeholder="you@example.com">
+        <button class="cta" type="submit">Subscribe</button>
+      </form>
+    </section>
+
+    <h2>Last payload</h2>
+    <pre id="out">Nothing sent yet.</pre>
+  </main>
+
+  <script>
+    // Demo destination: show the payload instead of sending it anywhere.
+    window.PencilFeedback = {
+      onSubmit: function (payload) {
+        document.getElementById('out').textContent = JSON.stringify(payload, null, 2);
+      }
+    };
+  </script>
+  <script src="pencil-feedback.js"></script>
+</body>
+</html>

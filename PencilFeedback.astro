@@ -1,0 +1,17 @@
+---
+// Optional Astro wrapper. Copy pencil-feedback.js to public/ first.
+// In `astro dev` the widget is on by default; elsewhere it needs ?feedback=on.
+interface Props {
+  /** POST JSON here (your own endpoint, or the GitHub Worker in /worker). */
+  webhook?: string;
+  /** Fallback: opens the visitor's mail app addressed to this inbox. */
+  email?: string;
+  /** Where the script is served from. Default: /pencil-feedback.js */
+  src?: string;
+  /** Show the widget without ?feedback=on while running `astro dev`. Default: true */
+  enabledInDev?: boolean;
+}
+const { webhook, email, src = '/pencil-feedback.js', enabledInDev = true } = Astro.props;
+const enabled = enabledInDev && import.meta.env.DEV ? 'true' : undefined;
+---
+<script is:inline defer src={src} data-webhook={webhook} data-email={email} data-enabled={enabled}></script>
