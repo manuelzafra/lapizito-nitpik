@@ -2,6 +2,10 @@
 
 ![pencil-feedback demo](docs/demo.gif)
 
+On a real phone (Pixel 8a, Chrome):
+
+<img src="docs/demo-movil.gif" alt="pencil-feedback on an Android phone" width="270">
+
 [Watch the demo as MP4](docs/demo.mp4) (30 s)
 
 Point at any element of your website, write a comment, send it somewhere **you** own.
