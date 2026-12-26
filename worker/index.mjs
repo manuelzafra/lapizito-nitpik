@@ -27,13 +27,18 @@ export function buildIssue(p) {
   const comment = clip(p.comment.trim(), 5000);
   const v = p.viewport || {};
   const el = p.element || {};
+  const d = p.device || {};
+  const device = [d.type, d.os, d.osVersion, d.browser, d.browserVersion, d.model].filter(Boolean).map((x) => clip(x, 60)).join(' ');
+  const errors = Array.isArray(p.errors) ? p.errors.slice(0, 5).map((e) => clip(e && e.message, 300) + ' @ ' + clip(e && e.source, 300)) : [];
   return {
     title: 'Feedback: ' + clip(comment.replace(/\s+/g, ' '), 80),
     body: [
       '**Comment**', fence(comment),
       '**Page**', fence(clip(p.url, 2000)),
-      '**Element**', fence(clip(p.selector, 1000) + (el.text ? '\n' + clip(el.text, 200) : '')),
+      '**Element**', fence([clip(el.summary, 600) || clip(el.text, 200), clip(p.selector, 1000), clip(p.xpath, 1000)].filter(Boolean).join('\n')),
       '**Viewport**', fence(`${Number(v.width) || 0}x${Number(v.height) || 0} @${Number(v.dpr) || 1}x`),
+      ...(device ? ['**Device**', fence(device)] : []),
+      ...(errors.length ? ['**Recent JS errors**', fence(errors.join('\n'))] : []),
       '**Browser**', fence(clip(p.userAgent, 300)),
       '**Sent at**', fence(clip(p.createdAt, 40)),
     ].join('\n\n'),

@@ -18,6 +18,19 @@ test('buildIssue rejects empty comments and keeps user text fenced', () => {
   assert.ok(i.title.startsWith('Feedback: @team'));
   assert.ok(i.body.includes('```\n@team <img src=x onerror=alert(1)>\n```'));
   assert.ok(i.body.includes('390x844 @3x'));
+  assert.ok(!i.body.includes('**Device**'), 'old payloads still work');
+});
+
+test('buildIssue shows device, element summary and recent errors, fenced', () => {
+  const i = buildIssue({
+    comment: 'x', selector: 'my-card >> button', xpath: '/html[1]/body[1]/my-card[1] >> /button[1]',
+    element: { summary: 'button "Buy"' },
+    device: { type: 'mobile', os: 'iOS', osVersion: '18.1', browser: 'Safari', browserVersion: '18.1', model: 'iPhone' },
+    errors: [{ message: 'x is ```undefined', source: 'https://example.com/app.js:1:2' }],
+  });
+  assert.ok(i.body.includes('button "Buy"\nmy-card >> button\n/html[1]'));
+  assert.ok(i.body.includes('```\nmobile iOS 18.1 Safari 18.1 iPhone\n```'));
+  assert.ok(i.body.includes('**Recent JS errors**\n\n````\nx is ```undefined @ https://example.com/app.js:1:2\n````'));
 });
 
 const env = { GITHUB_REPO: 'o/r', GITHUB_TOKEN: 't', ALLOWED_ORIGINS: 'https://example.com' };
