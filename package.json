@@ -1,0 +1,15 @@
+{
+  "name": "pencil-feedback",
+  "version": "0.1.0",
+  "description": "Point at any element of your website, write a comment, send it to your own webhook, GitHub issues or email. One file, no dependencies.",
+  "main": "pencil-feedback.js",
+  "files": ["pencil-feedback.js", "PencilFeedback.astro", "worker/"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["feedback", "annotation", "website-feedback", "bug-report", "widget", "vanilla-js"],
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
