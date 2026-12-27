@@ -1,11 +1,11 @@
-/*! pencil-feedback v0.2.0 | MIT License */
+/*! lapizito-nitpik v0.2.0 | MIT License */
 // Point at any element of a page, write a comment, send it somewhere you own.
 // One file, no dependencies. Hidden unless the page is opened with ?feedback=on.
 (function () {
   'use strict';
 
   var PARAM = 'feedback';
-  var STORAGE_KEY = 'pencil-feedback';
+  var STORAGE_KEY = 'lapizito-nitpik';
   var TEXT_MAX = 200;
   var COMMENT_MAX = 5000;
   var STABLE_ATTRS = ['data-testid', 'data-test', 'data-cy', 'data-feedback-id'];
@@ -381,7 +381,7 @@
   function mount(win, cfg) {
     var doc = win.document;
     var host = doc.createElement('div');
-    host.setAttribute('data-pencil-feedback', '');
+    host.setAttribute('data-lapizito-nitpik', '');
     var root = host.attachShadow({ mode: 'open' }); // keeps the site's CSS out, and ours in
     root.innerHTML = TEMPLATE;
     doc.body.appendChild(host);
@@ -571,7 +571,7 @@
   var cfg = Object.assign({
     webhook: ds.webhook, email: ds.email, enabled: ds.enabled === 'true',
     fullUrl: ds.fullUrl === 'true', captureErrors: ds.captureErrors !== 'false'
-  }, window.PencilFeedback || {});
+  }, window.LapizitoNitpik || {});
   if (!isEnabled(window, cfg.enabled)) return;
   if (cfg.captureErrors) cfg.errors = trackErrors(window);
   if (document.body) mount(window, cfg);

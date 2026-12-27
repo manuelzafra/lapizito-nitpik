@@ -1,10 +1,10 @@
-# pencil-feedback
+# lapizito-nitpik
 
-![pencil-feedback demo](docs/demo.gif)
+![lapizito-nitpik demo](docs/demo.gif)
 
 On a real phone (Pixel 8a, Chrome):
 
-<img src="docs/demo-movil.gif" alt="pencil-feedback on an Android phone" width="270">
+<img src="docs/demo-movil.gif" alt="lapizito-nitpik on an Android phone" width="270">
 
 [Watch the demo as MP4](docs/demo.mp4) (30 s)
 
@@ -12,7 +12,7 @@ Point at any element of your website, write a comment, send it somewhere **you**
 
 A small pencil button sits in the corner. Press it, click (or Tab to) the thing that looks wrong, type what's wrong, send. You get the comment plus the page, the exact element and the device it was seen on — no screenshots to crop, no "which button do you mean?".
 
-- One file, no dependencies, no framework: `pencil-feedback.min.js` is ~17 KB, ~7 KB gzipped (`pencil-feedback.js` is the readable source of the same thing).
+- One file, no dependencies, no framework: `lapizito-nitpik.min.js` is ~17 KB, ~7 KB gzipped (`lapizito-nitpik.js` is the readable source of the same thing).
 - Reaches any element: inside web components (open Shadow DOM) and same-origin iframes, SVG parts, images, videos, disabled buttons, things under an overlay or with `pointer-events: none`, and hover-only menus.
 - Says where it was seen: mobile, tablet or desktop, OS and browser with versions, screen, orientation, dark mode, language, time zone, and the last JavaScript errors on the page.
 - No account, no backend of ours: send to your own webhook, a GitHub issue, or an email.
@@ -23,13 +23,50 @@ Try it: open `index.html` from this folder in your browser and add `?feedback=on
 
 ## Install in 1 minute
 
-Copy `pencil-feedback.min.js` next to your pages and add one tag before `</body>`:
+Copy `lapizito-nitpik.min.js` next to your pages and add one tag before `</body>`:
 
 ```html
-<script src="/pencil-feedback.min.js" data-webhook="https://your-endpoint.example.com/feedback" defer></script>
+<script src="/lapizito-nitpik.min.js" data-webhook="https://your-endpoint.example.com/feedback" defer></script>
 ```
 
 Then send reviewers this link: `https://your-site.example.com/any-page?feedback=on`. The choice is remembered in their browser; `?feedback=off` hides it again.
+
+## Install anywhere
+
+No file to host: load it from the CDN. Replace the webhook with your endpoint (see "Where feedback goes").
+
+**Plain HTML**, before `</body>`:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/manuelzafra/lapizito-nitpik@1/lapizito-nitpik.min.js" data-webhook="https://your-endpoint.example.com/feedback" defer></script>
+```
+
+**Shopify**: `layout/theme.liquid`, before `</body>`. It loads only with `?feedback=on` (remembered after that) or in the theme preview:
+
+```liquid
+{% if request.design_mode %}<script src="https://cdn.jsdelivr.net/gh/manuelzafra/lapizito-nitpik@1/lapizito-nitpik.min.js" data-webhook="https://your-endpoint.example.com/feedback" defer></script>{% else %}<script>if(/[?&]feedback=on/.test(location.search)||localStorage.getItem('lapizito-nitpik')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/manuelzafra/lapizito-nitpik@1/lapizito-nitpik.min.js';s.defer=true;s.dataset.webhook='https://your-endpoint.example.com/feedback';document.body.appendChild(s)}</script>{% endif %}
+```
+
+Shopify checkout pages don't allow custom scripts. If your store sets a CSP, allow `cdn.jsdelivr.net` in `script-src` and your endpoint in `connect-src`.
+
+**WordPress**: a header/footer plugin (e.g. WPCode), footer section, or in a child theme's `functions.php`:
+
+```php
+add_action('wp_footer', function () { echo '<script src="https://cdn.jsdelivr.net/gh/manuelzafra/lapizito-nitpik@1/lapizito-nitpik.min.js" data-webhook="https://your-endpoint.example.com/feedback" defer></script>'; });
+```
+
+**Webflow**: Project settings, Custom code, Footer code: paste the plain HTML tag.
+
+**Next.js** (`app/layout.tsx`):
+
+```tsx
+import Script from 'next/script';
+<Script src="https://cdn.jsdelivr.net/gh/manuelzafra/lapizito-nitpik@1/lapizito-nitpik.min.js" data-webhook="https://your-endpoint.example.com/feedback" strategy="afterInteractive" />
+```
+
+**Astro**: the component below.
+
+Everything shows only with `?feedback=on`, so visitors never see it.
 
 ## Where feedback goes
 
@@ -37,14 +74,14 @@ Pick one. If you set several, the first one in this list wins.
 
 | Option | How | Notes |
 |---|---|---|
-| Your own code | `window.PencilFeedback = { onSubmit(payload) { … } }` before the script | Send it to Slack, your API, a spreadsheet, anything. Return a promise to show errors. |
+| Your own code | `window.LapizitoNitpik = { onSubmit(payload) { … } }` before the script | Send it to Slack, your API, a spreadsheet, anything. Return a promise to show errors. |
 | Webhook | `data-webhook="https://…"` | `POST` with `Content-Type: application/json`. If it's on another domain it must answer CORS (allow your origin, `POST`, header `content-type`). |
 | GitHub issue | `data-webhook` pointing at the Worker in [`worker/`](worker/) | The GitHub token stays on the server. See below. |
 | Email | `data-email="team@example.com"` | Last resort: opens the reviewer's mail app with everything pre-filled. Needs a mail app; long text may be cut by some clients. |
 
 All options:
 
-| Attribute | `window.PencilFeedback` key | Default | |
+| Attribute | `window.LapizitoNitpik` key | Default | |
 |---|---|---|---|
 | `data-webhook` | `webhook` | — | URL that receives the JSON |
 | `data-email` | `email` | — | Inbox for the mailto fallback |
@@ -78,16 +115,16 @@ The Worker accepts only your origins, caps the size, and puts everything the vis
 
 ### Astro
 
-Copy `pencil-feedback.js` to `public/` and `PencilFeedback.astro` to `src/components/`, then in your layout:
+Copy `lapizito-nitpik.js` to `public/` and `LapizitoNitpik.astro` to `src/components/`, then in your layout:
 
 ```astro
 ---
-import PencilFeedback from '../components/PencilFeedback.astro';
+import LapizitoNitpik from '../components/LapizitoNitpik.astro';
 ---
-<PencilFeedback webhook="https://your-endpoint.example.com/feedback" />
+<LapizitoNitpik webhook="https://your-endpoint.example.com/feedback" />
 ```
 
-In `astro dev` it shows without `?feedback=on` (turn that off with `enabledInDev={false}`). Pass `src="/pencil-feedback.min.js"` if you copied the minified file.
+In `astro dev` it shows without `?feedback=on` (turn that off with `enabledInDev={false}`). Pass `src="/lapizito-nitpik.min.js"` if you copied the minified file.
 
 ## What gets sent
 
@@ -172,7 +209,7 @@ Closed shadow roots and cross-origin iframes can't be entered by any script: you
 
 What it collects, only when someone presses Send: exactly the fields in the table above.
 
-What it does **not** collect: no cookies, no IP address on our side (there is no "our side"), no screenshots, no keystrokes, nothing before Send, never what someone typed into a form field (`input`, `textarea`, `select` and editable areas send no text), and no query strings unless you turn on `fullUrl`. Error messages come from the page's own code; if your code puts personal data into error messages, set `captureErrors: false`. The only thing it stores in the browser is one `localStorage` key (`pencil-feedback`) to remember that feedback mode is on.
+What it does **not** collect: no cookies, no IP address on our side (there is no "our side"), no screenshots, no keystrokes, nothing before Send, never what someone typed into a form field (`input`, `textarea`, `select` and editable areas send no text), and no query strings unless you turn on `fullUrl`. Error messages come from the page's own code; if your code puts personal data into error messages, set `captureErrors: false`. The only thing it stores in the browser is one `localStorage` key (`lapizito-nitpik`) to remember that feedback mode is on.
 
 Your destination receives the data, so your own privacy policy applies to it. Paths and the `#hash` stay in `url`; if your paths contain personal data, handle that at your destination.
 
@@ -187,7 +224,7 @@ Your destination receives the data, so your own privacy policy applies to it. Pa
 
 ```sh
 npm install    # jsdom for tests, terser for the minified build
-npm run build  # writes pencil-feedback.min.js: commit it with the source
+npm run build  # writes lapizito-nitpik.min.js: commit it with the source
 npm test       # also fails if the minified file is stale or over 8 KB gzipped
 ```
 

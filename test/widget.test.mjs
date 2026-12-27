@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 const require = createRequire(import.meta.url);
-const pf = require('../pencil-feedback.js');
+const pf = require('../lapizito-nitpik.js');
 
 const PAGE = `<!doctype html><html><head><title>Shop</title></head><body>
   <nav><a href="/">Home</a><a href="/a">A</a><a href="/b">B</a></nav>
@@ -99,7 +99,7 @@ test('?feedback=on turns it on and remembers, ?feedback=off forgets', () => {
 });
 
 test('only static markup goes through innerHTML', () => {
-  const src = readFileSync(new URL('../pencil-feedback.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../lapizito-nitpik.js', import.meta.url), 'utf8');
   const uses = src.match(/innerHTML\s*=\s*[^;]+/g);
   for (const u of uses) assert.match(u, /innerHTML\s*=\s*(TEMPLATE|on \? CROSS : PENCIL|PENCIL)$/, u);
 });
@@ -291,13 +291,13 @@ test('full payload: every documented field, the right types, nothing typed by th
   assert.match(img.summary, /^img alt="Logo"/);
 });
 
-test('pencil-feedback.min.js is rebuilt from the source and stays under 8 KB gzipped', async () => {
+test('lapizito-nitpik.min.js is rebuilt from the source and stays under 8 KB gzipped', async () => {
   const { minify } = await import('terser');
   const { gzipSync } = await import('node:zlib');
   const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-  const built = await minify(read('pencil-feedback.js'), { compress: true, mangle: true, format: { comments: /^!/, ascii_only: true } });
-  const min = read('pencil-feedback.min.js');
+  const built = await minify(read('lapizito-nitpik.js'), { compress: true, mangle: true, format: { comments: /^!/, ascii_only: true } });
+  const min = read('lapizito-nitpik.min.js');
   assert.equal(min.trimEnd(), built.code, 'stale: run npm run build');
   assert.ok(gzipSync(min, { level: 9 }).length < 8192, 'too big');
-  assert.deepEqual(Object.keys(require('../pencil-feedback.min.js')), Object.keys(pf));
+  assert.deepEqual(Object.keys(require('../lapizito-nitpik.min.js')), Object.keys(pf));
 });

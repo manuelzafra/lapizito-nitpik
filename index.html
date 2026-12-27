@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pencil-feedback demo</title>
+  <title>lapizito-nitpik demo</title>
   <style>
     :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1a1a1a; --card: #fff; --muted: #666; --line: #e3e3e0; }
     @media (prefers-color-scheme: dark) { :root { --bg: #141414; --fg: #eee; --card: #1e1e1e; --muted: #aaa; --line: #333; } }
@@ -58,12 +58,12 @@
 
   <script>
     // Demo destination: show the payload instead of sending it anywhere.
-    window.PencilFeedback = {
+    window.LapizitoNitpik = {
       onSubmit: function (payload) {
         document.getElementById('out').textContent = JSON.stringify(payload, null, 2);
       }
     };
   </script>
-  <script src="pencil-feedback.js"></script>
+  <script src="lapizito-nitpik.js"></script>
 </body>
 </html>

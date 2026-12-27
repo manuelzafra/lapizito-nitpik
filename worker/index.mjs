@@ -1,4 +1,4 @@
-// Cloudflare Worker: receives pencil-feedback payloads and opens a GitHub issue.
+// Cloudflare Worker: receives lapizito-nitpik payloads and opens a GitHub issue.
 // The GitHub token lives only here (as a Worker secret), never in the browser.
 //
 // Settings (wrangler.toml [vars] or the dashboard):
@@ -77,7 +77,7 @@ export default {
         authorization: `Bearer ${env.GITHUB_TOKEN}`,
         accept: 'application/vnd.github+json',
         'x-github-api-version': '2022-11-28',
-        'user-agent': 'pencil-feedback-worker',
+        'user-agent': 'lapizito-nitpik-worker',
         'content-type': 'application/json',
       },
       body: JSON.stringify(labels.length ? { ...issue, labels } : issue),
