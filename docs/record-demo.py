@@ -14,16 +14,16 @@ HOOK = "https://feedback.mock.invalid/feedback"
 
 # name, url, cookie button, scroll anchor (heading text), regex the card must contain, comment
 SITES = [
-    ("brandsbeats", "https://brandsbeats.com", "Solo necesarias|Only necessary|Rejeitar|Solo esenciales", None, None,
-     "Brand photos are missing, only the initials show. Looks empty."),
+    ("brandsbeats", "https://brandsbeats.com", "Solo necesarias|Only necessary|Rejeitar|Solo esenciales", "categor", r"\S",
+     "Make this intro line a bit larger."),
     ("livink", "https://livinkcoworking.com", "Only necessary", "Start with what you need", r"€\s*\d|\d\s*€",
-     "Say here if the day pass includes the phone booths."),
-    ("movement", "https://muvemaentkultura.com", "Rechazar", "Precios, horarios", r"€|\d{1,2}:\d{2}",
-     "This price is easy to miss. Make the monthly fee bigger."),
+     "Add 'phone booths included' to the day pass."),
+    ("movement", "https://muvemaentkultura.com", "Rechazar", "Precios, horarios", r"€",
+     "Move the price closer to the sign-up button."),
 ]
 
 CARD_JS = """([head, rx]) => {
-  const h = [...document.querySelectorAll('h2,h3')].find(e => e.innerText.includes(head));
+  const h = [...document.querySelectorAll('h2,h3')].find(e => e.innerText.toLowerCase().includes(head.toLowerCase()));
   const sec = h.closest('section') || h.parentElement.parentElement;
   const re = new RegExp(rx);
   const leaf = [...sec.querySelectorAll('*')].filter(e => e.children.length === 0 && re.test(e.innerText) && e.getBoundingClientRect().top > h.getBoundingClientRect().top)[0];
@@ -40,7 +40,7 @@ PANEL_JS = """(p) => {
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0f1115;color:#e8e8e8;display:flex;align-items:center;justify-content:center;font:20px/1.5 ui-monospace,Menlo,monospace';
   const rows = [['comment', p.comment], ['page', p.url], ['element', p.element.summary], ['selector', p.selector],
-    ['device', [p.device.type, p.device.os, p.device.browser].filter(Boolean).join(' / ')], ['viewport', p.viewport.width + 'x' + p.viewport.height],
+    ['device', [p.device.type, p.device.os, p.device.browser].filter(Boolean).join(' / ').replace('HeadlessChrome', 'Chrome')], ['viewport', p.viewport.width + 'x' + p.viewport.height],
     ['errors', p.errors && p.errors.length ? p.errors.join(' | ') : 'none captured']];
   d.innerHTML = '<div style="max-width:1100px;padding:24px"><div style="color:#4ade80;font:700 30px system-ui;margin-bottom:18px">What the developer receives, automatically</div>' +
     rows.map(r => '<div style="margin:6px 0"><span style="color:#8aa;display:inline-block;width:130px">' + r[0] + '</span>' +
@@ -142,7 +142,7 @@ def main():
             parts.append(o)
         lst = td / "l.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
         ff("-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "slow", "-crf", "33", "-pix_fmt", "yuv420p", "-movflags", "+faststart", DOCS / "demo.mp4")
-        gif(DOCS / "demo.mp4", DOCS / "demo.gif", 640, 6)
+        gif(DOCS / "demo.mp4", DOCS / "demo.gif", 560, 6)
         # mobile
         mv, msegs = run(pw, True, td / "m") if (td / "m").mkdir() is None else (None, None)
         a, b = msegs[0]
